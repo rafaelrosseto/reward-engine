@@ -1,6 +1,7 @@
-import { type CloudEvent } from './CloudEvent.js';
-import { type Employee } from './Employee.js';
-import { type Rule } from './Rule.js';
+import type { CloudEvent } from './CloudEvent.js';
+import type { Employee } from './Employee.js';
+import type { Rule } from './Rule.js';
+import type { RawEvent } from './RawEvent.js';
 
 export interface IdParam {
   id: string;
@@ -18,6 +19,7 @@ export interface EventProcessResult {
 }
 
 export type {
+  RawEvent,
   CloudEvent,
   Employee,
   Rule

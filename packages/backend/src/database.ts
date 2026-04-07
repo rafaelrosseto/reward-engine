@@ -1,12 +1,32 @@
-import { type Employee, type Rule } from './types/index.js';
+import { type Employee, type Rule } from '@reward-engine/shared';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 
 export class Database {
-    private employees: Employee[] = [
-        { id: "emp_1", name: "Rafael", point_balance: 0 }
-    ];
+    private employees: Employee[] = [];
     private rules: Rule[] = [];
     private processedEventIds = new Set<string>();
+ 
+    constructor() {
+        this.loadInitialData();
+    }
+ 
+    private loadInitialData() {
+        try {
+            const dataPath = path.join(__dirname, '..', 'employes.json');
+            if (fs.existsSync(dataPath)) {
+                const rawData = fs.readFileSync(dataPath, 'utf-8');
+                this.employees = JSON.parse(rawData);
+                console.log(`✅ Loaded ${this.employees.length} employees into database.`);
+            }
+        } catch (error) {
+            console.error('❌ Failed to load initial employee data:', error);
+        }
+    }
 
     async saveEmployee(employee: Employee): Promise<void> {
         const index = this.employees.findIndex(e => e.id === employee.id);
@@ -20,6 +40,11 @@ export class Database {
     async getEmployeeById(id: string): Promise<Employee | object> {
         return this.employees.find(e => e.id === id) || {};
     }
+
+    async getAllEmployees(): Promise<Employee[]> {
+        return this.employees;
+    }
+
 
     async saveRule(rule: Rule): Promise<void> {
         const index = this.rules.findIndex(r => r.id === rule.id);

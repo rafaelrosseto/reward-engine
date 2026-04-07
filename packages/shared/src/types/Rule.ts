@@ -5,7 +5,7 @@ export interface Rule {
   condition: {
     field: string;
     operator: 'eq' | 'gt' | 'lt' | 'gte' | 'lte' | 'contains';
-    value: string | number;
+    value: string | number | boolean;
   };
   points: number;
 }
