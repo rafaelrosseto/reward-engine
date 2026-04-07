@@ -7,7 +7,7 @@ import {
   Zap,
   ChevronRight,
   Plus,
-  LayoutDashboard,
+
   type LucideIcon,
   Trash2,
   Edit,
@@ -81,7 +81,6 @@ const RulesCatalogView = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   
-  // Modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingRule, setEditingRule] = useState<Rule | null>(null);
   const [isDeleting, setIsDeleting] = useState<Rule | null>(null);
@@ -427,9 +426,8 @@ function App() {
             active={currentView === "employees"} 
             onClick={() => setCurrentView("employees")}
           />
-          <NavItem icon={Zap} label="Live Events" />
-          <NavItem icon={ChevronRight} label="Advanced Settings" />
         </div>
+
         <div className="mt-auto p-6">
           <div className="p-5 rounded-3xl bg-primary/5 border border-primary/10 relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-150 duration-500">

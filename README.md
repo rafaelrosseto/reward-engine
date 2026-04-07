@@ -48,9 +48,14 @@ npm test -w @reward-engine/backend
 
 ## 🛠️ How to Process Events
 
-Once the backend is running, you can ingest the sample events batch via `curl`:
+Once the backend is running, you can ingest the sample events batch via `curl` (requires API Key):
 
 ```bash
-curl -X POST -H "Content-Type: application/json" -d @events.json http://localhost:3000/events
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -H "X-API-KEY: reward-engine-key-2024" \
+  -d @events.json \
+  http://localhost:3000/events
 ```
+
 

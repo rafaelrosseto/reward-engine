@@ -1,31 +1,33 @@
 import request from 'supertest';
-import express from 'express';
-import { Api } from '../src/api.js';
+import { createApp } from '../src/app.js';
 import { Database } from '../src/database.js';
 
+const AUTH_HEADER = { 'X-API-KEY': 'reward-engine-key-2024' };
+
 describe('End-to-End Reward Logic', () => {
-  let app: express.Application;
+  let app: any;
   let database: Database;
 
   beforeEach(() => {
-    app = express();
-    app.use(express.json());
     database = new Database();
-    const api = new Api(database, app);
-    api.initRoutes();
+    app = createApp(database);
   });
+
 
   it('should award points when a rule matches and not when it does not', async () => {
     const employeeId = "08ecde05-0d64-45e4-8011-154d5ea2e290";
     
     // 1. Check initial balance
-    const initialRes = await request(app).get(`/employees/${employeeId}`);
+    const initialRes = await request(app).get(`/employees/${employeeId}`).set(AUTH_HEADER);
+
     const initialBalance = initialRes.body.pointBalance;
 
     // 2. Create a rule for clock_in with correct method
     await request(app)
       .post('/rules')
+      .set(AUTH_HEADER)
       .send({
+
         name: 'Perfect Clock In',
         eventType: 'clock_in',
         condition: {
@@ -47,10 +49,13 @@ describe('End-to-End Reward Logic', () => {
 
     await request(app)
       .post('/events')
+      .set(AUTH_HEADER)
       .send([matchingEvent]);
 
+
     // 4. Verify balance increased by 15
-    const afterMatchRes = await request(app).get(`/employees/${employeeId}`);
+    const afterMatchRes = await request(app).get(`/employees/${employeeId}`).set(AUTH_HEADER);
+
     expect(afterMatchRes.body.pointBalance).toBe(initialBalance + 15);
 
     // 5. Send a NON-MATCHING event (wrong type)
@@ -64,10 +69,13 @@ describe('End-to-End Reward Logic', () => {
 
     await request(app)
       .post('/events')
+      .set(AUTH_HEADER)
       .send([nonMatchingEvent]);
 
+
     // 6. Verify balance did NOT change
-    const afterNoMatchRes = await request(app).get(`/employees/${employeeId}`);
+    const afterNoMatchRes = await request(app).get(`/employees/${employeeId}`).set(AUTH_HEADER);
+
     expect(afterNoMatchRes.body.pointBalance).toBe(initialBalance + 15);
 
     // 7. Send an event with WRONG metadata value
@@ -81,10 +89,13 @@ describe('End-to-End Reward Logic', () => {
 
     await request(app)
       .post('/events')
+      .set(AUTH_HEADER)
       .send([wrongMetadataEvent]);
 
+
     // 8. Verify balance still did NOT change
-    const finalRes = await request(app).get(`/employees/${employeeId}`);
+    const finalRes = await request(app).get(`/employees/${employeeId}`).set(AUTH_HEADER);
+
     expect(finalRes.body.pointBalance).toBe(initialBalance + 15);
   });
 });

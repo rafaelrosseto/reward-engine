@@ -1,18 +1,15 @@
 import request from 'supertest';
-import express from 'express';
-import { Api } from '../src/api.js';
+import { createApp } from '../src/app.js';
 import { Database } from '../src/database.js';
 
+const AUTH_HEADER = { 'X-API-KEY': 'reward-engine-key-2024' };
+
 describe('Events API', () => {
-  let app: express.Application;
-  let database: Database;
+  let app: any;
 
   beforeEach(() => {
-    app = express();
-    app.use(express.json());
-    database = new Database();
-    const api = new Api(database, app);
-    api.initRoutes();
+    const database = new Database();
+    app = createApp(database);
   });
 
   describe('POST /events', () => {
@@ -29,6 +26,7 @@ describe('Events API', () => {
 
       const response = await request(app)
         .post('/events')
+        .set(AUTH_HEADER)
         .send([validEvent]);
 
       expect(response.status).toBe(200);
@@ -43,12 +41,18 @@ describe('Events API', () => {
 
       const response = await request(app)
         .post('/events')
+        .set(AUTH_HEADER)
         .send(invalidPayload as any);
 
-      // Current implementation might throw if it's not an array, 
-      // but let's expect a non-200.
       expect(response.status).toBe(400);
+    });
 
+    it('should return 401 without API Key', async () => {
+        const response = await request(app)
+          .post('/events')
+          .send([]);
+        expect(response.status).toBe(401);
     });
   });
 });
+

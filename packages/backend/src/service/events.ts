@@ -1,6 +1,7 @@
 import type { CloudEvent, Employee, EventProcessResult, RawEvent } from "@reward-engine/shared";
 import { Database } from "../database.js";
-import { mapRawToEvent } from "../helper.js";
+import { mapRawToEvent } from "../helper/helper.js";
+
 import { evaluateRule } from "./engine.js";
 
 export class EventsService {
