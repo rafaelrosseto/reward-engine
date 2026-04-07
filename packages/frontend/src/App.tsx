@@ -160,11 +160,10 @@ const RulesCatalogView = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {[
           { label: "Active Rules", value: rules.length, icon: Settings, color: "text-primary" },
           { label: "Total Points Pool", value: rules.reduce((acc, r) => acc + r.points, 0), icon: Trophy, color: "text-amber-500" },
-          { label: "System Uptime", value: "99.9%", icon: Zap, color: "text-emerald-500" },
         ].map((stat, i) => (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -448,25 +447,6 @@ function App() {
             active={currentView === "employees"} 
             onClick={() => setCurrentView("employees")}
           />
-        </div>
-
-        <div className="mt-auto p-6">
-          <div className="p-5 rounded-3xl bg-primary/5 border border-primary/10 relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-150 duration-500">
-              <Zap className="w-12 h-12 text-primary" />
-            </div>
-            <p className="text-[10px] font-black text-primary mb-3 tracking-widest uppercase">
-              System Health
-            </p>
-            <div className="space-y-1">
-              <p className="text-xs text-zinc-500 font-bold">
-                API: <span className="text-emerald-500 ml-1 uppercase">SYNCED</span>
-              </p>
-              <p className="text-xs text-zinc-500 font-bold">
-                LATENCY: <span className="text-white ml-1 font-mono">12ms</span>
-              </p>
-            </div>
-          </div>
         </div>
       </aside>
 
