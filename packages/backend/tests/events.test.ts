@@ -1,11 +1,13 @@
 import request from 'supertest';
+import { type Application } from 'express';
 import { createApp } from '../src/app.js';
 import { Database } from '../src/database.js';
 
 const AUTH_HEADER = { 'X-API-KEY': 'reward-engine-key-2024' };
 
 describe('Events API', () => {
-  let app: any;
+  let app: Application;
+
 
   beforeEach(() => {
     const database = new Database();
@@ -42,7 +44,8 @@ describe('Events API', () => {
       const response = await request(app)
         .post('/events')
         .set(AUTH_HEADER)
-        .send(invalidPayload as any);
+        .send(invalidPayload as unknown as any[]);
+
 
       expect(response.status).toBe(400);
     });

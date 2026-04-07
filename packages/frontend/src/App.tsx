@@ -160,32 +160,37 @@ const RulesCatalogView = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
           { label: "Active Rules", value: rules.length, icon: Settings, color: "text-primary" },
-          { label: "Available Points Pools", value: rules.reduce((acc, r) => acc + r.points, 0), icon: Trophy, color: "text-amber-500" },
+          { label: "Total Points Pool", value: rules.reduce((acc, r) => acc + r.points, 0), icon: Trophy, color: "text-amber-500" },
+          { label: "System Uptime", value: "99.9%", icon: Zap, color: "text-emerald-500" },
         ].map((stat, i) => (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
             key={stat.label}
-            className="glass p-6 rounded-3xl"
+            className="p-6 rounded-3xl bg-white/5 border border-white/5 hover:border-white/10 transition-all group relative overflow-hidden"
           >
-            <div className="flex justify-between items-start mb-4">
-              <div className={cn("p-3 rounded-2xl bg-white/5 shadow-inner", stat.color)}>
+            <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="flex justify-between items-start mb-4 relative z-10">
+              <div className={cn("p-3 rounded-2xl bg-zinc-900 shadow-inner group-hover:scale-110 transition-transform duration-500", stat.color)}>
                 <stat.icon className="w-6 h-6" />
               </div>
             </div>
-            <p className="text-zinc-500 font-bold text-xs uppercase tracking-widest mb-1">
-              {stat.label}
-            </p>
-            <p className="text-4xl font-bold tabular-nums tracking-tight">
-              {stat.value}
-            </p>
+            <div className="relative z-10">
+              <p className="text-zinc-500 font-bold text-[10px] uppercase tracking-widest mb-1">
+                {stat.label}
+              </p>
+              <p className="text-4xl font-black tabular-nums tracking-tighter">
+                {stat.value}
+              </p>
+            </div>
           </motion.div>
         ))}
       </div>
+
 
       <div className="space-y-4">
         <h3 className="text-xl font-bold px-1">Rules Catalog</h3>
@@ -354,40 +359,57 @@ const EmployeesView = () => {
           <p className="text-zinc-400 text-sm font-medium">{error}</p>
         </div>
       ) : (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {employees.map((emp, i) => (
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.02 }}
               key={emp.id}
-              className="group flex items-center justify-between p-4 rounded-2xl glass border border-white/5 hover:border-white/10 transition-all"
+              className="group p-5 rounded-3xl bg-white/5 border border-white/5 hover:border-primary/20 hover:bg-primary/[0.02] transition-all relative overflow-hidden"
             >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-zinc-900 flex items-center justify-center">
-                  <Users className="w-6 h-6 text-zinc-600" />
+              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <Users className="w-12 h-12" />
+              </div>
+
+              <div className="flex items-start gap-4 mb-6">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <img 
+                    src={`https://api.dicebear.com/7.x/miniavs/svg?seed=${emp.name}`}
+                    alt={emp.name}
+                    className="w-14 h-14 rounded-2xl bg-zinc-900 border border-white/10 relative z-10 p-1"
+                  />
+                  <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-zinc-950 z-20 shadow-lg" />
                 </div>
-                <div>
-                  <h4 className="font-bold text-white">{emp.name}</h4>
-                  <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">
-                    ID: {emp.id.slice(0, 8)}...
-                  </p>
+                <div className="pt-1">
+                  <h4 className="font-bold text-lg text-white group-hover:text-primary transition-colors line-clamp-1">{emp.name}</h4>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] text-zinc-500 font-black uppercase tracking-widest">ID: {emp.id.slice(0, 8)}</span>
+                    <span className="w-1 h-1 rounded-full bg-zinc-700" />
+                    <span className="text-[10px] text-emerald-500 font-black uppercase tracking-widest">Active</span>
+                  </div>
                 </div>
               </div>
-              <div className="text-right">
-                <div className="flex items-center gap-2 justify-end">
-                  <span className="text-2xl font-black text-primary tabular-nums">
-                    {emp.pointBalance}
-                  </span>
-                  <Trophy className="w-4 h-4 text-amber-500" />
+
+              <div className="flex items-end justify-between">
+                <div>
+                  <p className="text-[10px] text-zinc-500 font-black uppercase tracking-[0.2em] mb-1">Point Balance</p>
+                  <div className="flex items-center gap-2">
+                    <span className="text-3xl font-black text-white tabular-nums tracking-tighter">
+                      {emp.pointBalance}
+                    </span>
+                    <Trophy className="w-5 h-5 text-amber-500 animate-pulse" />
+                  </div>
                 </div>
-                <p className="text-[10px] text-zinc-500 font-black uppercase tracking-widest">
-                  Accumulated Points
-                </p>
+                <div className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/5 text-[10px] font-black text-zinc-400 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all translate-x-4 group-hover:translate-x-0">
+                  View Profile
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
+
       )}
     </div>
   );

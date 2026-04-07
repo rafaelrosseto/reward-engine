@@ -1,11 +1,14 @@
 import request from 'supertest';
+import { type Application } from 'express';
 import { createApp } from '../src/app.js';
 import { Database } from '../src/database.js';
 
 const AUTH_HEADER = { 'X-API-KEY': 'reward-engine-key-2024' };
 
 describe('End-to-End Reward Logic', () => {
-  let app: any;
+  let app: Application;
+
+
   let database: Database;
 
   beforeEach(() => {

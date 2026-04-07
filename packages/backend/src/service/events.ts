@@ -1,4 +1,5 @@
-import type { CloudEvent, Employee, EventProcessResult, RawEvent } from "@reward-engine/shared";
+import type { Employee, EventProcessResult, RawEvent } from "@reward-engine/shared";
+
 import { Database } from "../database.js";
 import { mapRawToEvent } from "../helper/helper.js";
 
@@ -6,8 +7,9 @@ import { evaluateRule } from "./engine.js";
 
 export class EventsService {
     constructor(private database: Database) {}
-    
+
     async processEvents(rawEvents: RawEvent[]): Promise<EventProcessResult[]> {
+
         const rules = await this.database.getAllRules();
         const results: EventProcessResult[] = [];
         const CHUNK_SIZE = 1000;

@@ -17,7 +17,7 @@
     "types": ["jest", "node"],
     "rootDir": "."
   },
-  "include": ["src/**/*", "tests/**/*"],
+  "include": ["src/**/*", "tests/**/*", "eslint.config.mts"],
   "exclude": ["node_modules"],
   "ts-node": {
     "esm": true

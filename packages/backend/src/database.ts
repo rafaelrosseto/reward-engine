@@ -14,8 +14,9 @@ export class Database {
     constructor() {
         this.loadInitialData();
     }
- 
+
     private loadInitialData() {
+
         try {
             const dataPath = path.join(__dirname, '..', 'employes.json');
             if (fs.existsSync(dataPath)) {
